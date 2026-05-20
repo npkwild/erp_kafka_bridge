@@ -1,0 +1,128 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "Prompt",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "bootstrap_servers",
+    "schema_registry_url",
+    "consumer_group_id",
+    "is_active",
+    "section_company",
+    "company",
+    "selling_price_list",
+    "col_break_company",
+    "income_account",
+    "cost_center",
+    "debit_to",
+    "section_topics",
+    "topics"
+  ],
+  "fields": [
+    {
+      "fieldname": "bootstrap_servers",
+      "fieldtype": "Data",
+      "label": "Bootstrap Servers",
+      "reqd": 1,
+      "default": "localhost:9092"
+    },
+    {
+      "fieldname": "schema_registry_url",
+      "fieldtype": "Data",
+      "label": "Schema Registry URL",
+      "default": "http://localhost:8081"
+    },
+    {
+      "fieldname": "consumer_group_id",
+      "fieldtype": "Data",
+      "label": "Consumer Group ID",
+      "reqd": 1,
+      "default": "erpnext-consumer"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active",
+      "default": 1
+    },
+    {
+      "fieldname": "section_company",
+      "fieldtype": "Section Break",
+      "label": "ERPNext Defaults"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "selling_price_list",
+      "fieldtype": "Link",
+      "label": "Selling Price List",
+      "options": "Price List",
+      "reqd": 1,
+      "default": "Standard Selling"
+    },
+    {
+      "fieldname": "col_break_company",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "income_account",
+      "fieldtype": "Link",
+      "label": "Default Income Account",
+      "options": "Account",
+      "reqd": 1,
+      "description": "Used as income account on Sales Invoice lines"
+    },
+    {
+      "fieldname": "cost_center",
+      "fieldtype": "Link",
+      "label": "Default Cost Center",
+      "options": "Cost Center",
+      "reqd": 1
+    },
+    {
+      "fieldname": "debit_to",
+      "fieldtype": "Link",
+      "label": "Debit To (Receivable Account)",
+      "options": "Account",
+      "reqd": 1,
+      "description": "Accounts Receivable / Debtors account for Sales Invoice"
+    },
+    {
+      "fieldname": "section_topics",
+      "fieldtype": "Section Break",
+      "label": "Topics"
+    },
+    {
+      "fieldname": "topics",
+      "fieldtype": "Table",
+      "label": "Topics",
+      "options": "Kafka Topic Config"
+    }
+  ],
+  "is_single": 1,
+  "module": "ERP Kafka Bridge",
+  "name": "Kafka Bridge Config",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ]
+}

@@ -53,3 +53,13 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Large binaries / generated video artifacts
+video/erp-kafka-tutorial/chrome-headless-shell/
+video/**/*.mp4
+video/**/*.webm
+*.pyc
+__pycache__/
+*.egg-info/
+node_modules/
+.env

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kafka Dashboard</title>
+  <script>
+    window.csrf_token = "{{ frappe.session.csrf_token }}";
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/assets/erp_kafka_bridge/kafka-dashboard/assets/index.js"></script>
+</body>
+</html>

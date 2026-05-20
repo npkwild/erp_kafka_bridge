@@ -1,0 +1,60 @@
+{
+  "actions": [],
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "source_column",
+    "target_field",
+    "transform_type",
+    "constant_value",
+    "value_map_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "source_column",
+      "fieldtype": "Data",
+      "label": "Source Column",
+      "reqd": 1,
+      "in_list_view": 1,
+      "description": "Column name in the source DB table"
+    },
+    {
+      "fieldname": "target_field",
+      "fieldtype": "Data",
+      "label": "ERPNext Field",
+      "reqd": 1,
+      "in_list_view": 1,
+      "description": "Field name in the target ERPNext doctype"
+    },
+    {
+      "fieldname": "transform_type",
+      "fieldtype": "Select",
+      "label": "Transform",
+      "options": "Direct\nConstant\nValue Map",
+      "default": "Direct",
+      "in_list_view": 1,
+      "description": "Direct: copy as-is | Constant: always use a fixed value | Value Map: translate values using a dictionary"
+    },
+    {
+      "fieldname": "constant_value",
+      "fieldtype": "Data",
+      "label": "Constant Value",
+      "depends_on": "eval:doc.transform_type=='Constant'",
+      "description": "Used when Transform is Constant"
+    },
+    {
+      "fieldname": "value_map_json",
+      "fieldtype": "Code",
+      "label": "Value Map (JSON)",
+      "options": "JSON",
+      "depends_on": "eval:doc.transform_type=='Value Map'",
+      "description": "JSON dict of source→target values, e.g. {\"Wholesale\": \"Commercial\", \"Retail\": \"Individual\"}"
+    }
+  ],
+  "istable": 1,
+  "module": "ERP Kafka Bridge",
+  "name": "DB Field Mapping",
+  "owner": "Administrator"
+}

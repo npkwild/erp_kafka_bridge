@@ -1,0 +1,128 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:connection_name",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "connection_name",
+    "db_type",
+    "is_active",
+    "col_break_1",
+    "section_connection",
+    "host",
+    "port",
+    "col_break_2",
+    "database_name",
+    "username",
+    "password",
+    "section_notes",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "connection_name",
+      "fieldtype": "Data",
+      "label": "Connection Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "db_type",
+      "fieldtype": "Select",
+      "label": "Database Type",
+      "options": "SQLite\nMySQL\nPostgreSQL\nMSSQL",
+      "reqd": 1,
+      "default": "SQLite",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Active",
+      "default": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "section_connection",
+      "fieldtype": "Section Break",
+      "label": "Connection Details"
+    },
+    {
+      "fieldname": "host",
+      "fieldtype": "Data",
+      "label": "Host",
+      "default": "localhost",
+      "description": "Not required for SQLite"
+    },
+    {
+      "fieldname": "port",
+      "fieldtype": "Int",
+      "label": "Port",
+      "description": "Leave blank for defaults (MySQL:3306, PostgreSQL:5432, MSSQL:1433)"
+    },
+    {
+      "fieldname": "col_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "database_name",
+      "fieldtype": "Data",
+      "label": "Database Name / File Path",
+      "reqd": 1,
+      "description": "For SQLite: absolute file path (e.g. /home/user/local_erp.db)"
+    },
+    {
+      "fieldname": "username",
+      "fieldtype": "Data",
+      "label": "Username",
+      "description": "Not required for SQLite"
+    },
+    {
+      "fieldname": "password",
+      "fieldtype": "Password",
+      "label": "Password",
+      "description": "Not required for SQLite"
+    },
+    {
+      "fieldname": "section_notes",
+      "fieldtype": "Section Break",
+      "label": "Notes"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "links": [
+    {
+      "group": "Table Mappings",
+      "link_doctype": "DB Table Mapping",
+      "link_fieldname": "db_source"
+    }
+  ],
+  "module": "ERP Kafka Bridge",
+  "name": "DB Source Config",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ]
+}

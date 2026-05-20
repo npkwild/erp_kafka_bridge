@@ -1,0 +1,144 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:mapping_name",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "mapping_name",
+    "db_source",
+    "is_enabled",
+    "col_break_1",
+    "section_source",
+    "source_table",
+    "primary_key_column",
+    "where_clause",
+    "published_flag_column",
+    "col_break_2",
+    "section_target",
+    "kafka_topic",
+    "target_doctype",
+    "name_target_field",
+    "section_fields",
+    "field_mappings"
+  ],
+  "fields": [
+    {
+      "fieldname": "mapping_name",
+      "fieldtype": "Data",
+      "label": "Mapping Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "db_source",
+      "fieldtype": "Link",
+      "label": "DB Source",
+      "options": "DB Source Config",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_enabled",
+      "fieldtype": "Check",
+      "label": "Enabled",
+      "default": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "section_source",
+      "fieldtype": "Section Break",
+      "label": "Source (Database)"
+    },
+    {
+      "fieldname": "source_table",
+      "fieldtype": "Data",
+      "label": "Source Table",
+      "reqd": 1,
+      "description": "Exact table name in the source database"
+    },
+    {
+      "fieldname": "primary_key_column",
+      "fieldtype": "Data",
+      "label": "Primary Key Column",
+      "reqd": 1,
+      "description": "Source column used as the Kafka message key"
+    },
+    {
+      "fieldname": "where_clause",
+      "fieldtype": "Small Text",
+      "label": "WHERE Clause",
+      "description": "Optional SQL filter, e.g.: status = 'ACTIVE' — do not include the WHERE keyword"
+    },
+    {
+      "fieldname": "published_flag_column",
+      "fieldtype": "Data",
+      "label": "Published Flag Column",
+      "description": "If set, this column is updated to 1 after the row is published (prevents re-publish)"
+    },
+    {
+      "fieldname": "col_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "section_target",
+      "fieldtype": "Section Break",
+      "label": "Target (Kafka → ERPNext)"
+    },
+    {
+      "fieldname": "kafka_topic",
+      "fieldtype": "Data",
+      "label": "Kafka Topic",
+      "reqd": 1,
+      "description": "Messages are published to this topic"
+    },
+    {
+      "fieldname": "target_doctype",
+      "fieldtype": "Link",
+      "label": "Target DocType",
+      "options": "DocType",
+      "reqd": 1,
+      "description": "ERPNext doctype to create/update on consume"
+    },
+    {
+      "fieldname": "name_target_field",
+      "fieldtype": "Data",
+      "label": "ERPNext Name Field",
+      "description": "Which mapped field to use as the ERPNext document name (leave blank for auto-naming)"
+    },
+    {
+      "fieldname": "section_fields",
+      "fieldtype": "Section Break",
+      "label": "Field Mappings"
+    },
+    {
+      "fieldname": "field_mappings",
+      "fieldtype": "Table",
+      "label": "Field Mappings",
+      "options": "DB Field Mapping"
+    }
+  ],
+  "module": "ERP Kafka Bridge",
+  "name": "DB Table Mapping",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ]
+}

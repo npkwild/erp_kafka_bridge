@@ -1,0 +1,92 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "KSL-.YYYY.-.#####",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Log",
+  "engine": "InnoDB",
+  "field_order": [
+    "topic", "partition", "offset",
+    "entity_type", "entity_id", "status",
+    "processed_at", "section_detail", "error_message", "raw_payload"
+  ],
+  "fields": [
+    {
+      "fieldname": "topic",
+      "fieldtype": "Data",
+      "label": "Topic",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "partition",
+      "fieldtype": "Int",
+      "label": "Partition",
+      "read_only": 1
+    },
+    {
+      "fieldname": "offset",
+      "fieldtype": "Int",
+      "label": "Offset",
+      "read_only": 1
+    },
+    {
+      "fieldname": "entity_type",
+      "fieldtype": "Data",
+      "label": "Entity type",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "entity_id",
+      "fieldtype": "Data",
+      "label": "Entity ID",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Success\nFailed\nRetrying",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "processed_at",
+      "fieldtype": "Datetime",
+      "label": "Processed at",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_detail",
+      "fieldtype": "Section Break",
+      "label": "Detail"
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Text",
+      "label": "Error message",
+      "read_only": 1
+    },
+    {
+      "fieldname": "raw_payload",
+      "fieldtype": "Text",
+      "label": "Raw payload",
+      "read_only": 1
+    }
+  ],
+  "module": "ERP Kafka Bridge",
+  "name": "Kafka Sync Log",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "read": 1,
+      "role": "System Manager"
+    }
+  ],
+  "sort_field": "processed_at",
+  "sort_order": "DESC"
+}

@@ -1,0 +1,35 @@
+{
+  "actions": [],
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": ["topic_name", "entity_type", "is_enabled"],
+  "fields": [
+    {
+      "fieldname": "topic_name",
+      "fieldtype": "Data",
+      "label": "Topic name",
+      "in_list_view": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "entity_type",
+      "fieldtype": "Select",
+      "label": "Entity type",
+      "options": "Customer\nItem\nSales Invoice\nOther",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_enabled",
+      "fieldtype": "Check",
+      "label": "Enabled",
+      "default": 1,
+      "in_list_view": 1
+    }
+  ],
+  "istable": 1,
+  "module": "ERP Kafka Bridge",
+  "name": "Kafka Topic Config",
+  "owner": "Administrator"
+}
